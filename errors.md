@@ -13,3 +13,22 @@
     """"
 
 
+2. 
++ `uv run fastapi dev main.py --log-level debug 2>&1 | Tee-Object -FileP `...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Usage: fastapi dev [OPTIONS] [PATH]:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Try 'fastapi dev -h' for help.
++- Error ---------------------------------------------------------------------+
+| No such option: --log-level                                                 |
++-----------------------------------------------------------------------------+
+
+uv run fastapi is failing while resolving the FastAPI script.`fastaspi dev` autoreloads when files change, and because `server.log` is inside the project, writing to it triggers repeated reloads. Bypass that script launcher by running the CLI as a Python module in PowerShell:
+
+```text
+$env:PYTHONUTF8="1"
+$env:PYTHONIOENCODING="utf-8"
+uv run python -m fastapi_cli dev main.py --no-reload 2>&1 | Tee-Object -FilePath server.log -Append
+
+```

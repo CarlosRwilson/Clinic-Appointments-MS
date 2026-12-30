@@ -202,3 +202,29 @@ Exit the SQLite prompt with:
 
 Database output may contain private clinic or patient information. Do not share
 it publicly, and never query or share password hashes.
+
+---
+
+## Server logs file
+The commands below write server output to `server.log`, making it easier to
+review logs and tracebacks.
+
+For `Windows` execute:
+
+```text
+uv run fastapi dev main.py 2>&1 | Tee-Object -FilePath server.log -Append
+```
+
+For `Linux` and `macOS`, execute in a Bash or Zsh terminal:
+
+```bash
+uv run fastapi dev main.py 2>&1 | tee -a server.log
+```
+
+For UTF-8-safe startup on windows, use:
+
+```text
+$env:PYTHONUTF8="1"
+$env:PYTHONIOENCODING="utf-8"
+uv run fastapi dev main.py 2>&1 | Tee-Object -FilePath server.log -Append
+```
